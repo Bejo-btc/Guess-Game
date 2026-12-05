@@ -29,9 +29,6 @@ const disabledInputs = document.querySelectorAll(".disabled-inputs input")
 disabledInputs.forEach((input) => (input.disabled = true))
 
 
-
-
-
 window.onload = function () {
    getInputs()
 }
