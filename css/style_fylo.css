@@ -22,31 +22,101 @@ h1 {
     width: 900px;
     margin: 20px auto;
 }
-.inputs > div{
+
+.massege{
+    font-size: 20px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 10px;
+    span{
+        font-size: 25px;
+        color: rgb(216, 16, 16);
+        font-weight: bold;
+
+    }
+}   
+
+.control {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin:  10px;
+    padding: 10px;
+
+    button {
+        font-size: 20px;
+        padding: 15px 10px;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        cursor: pointer;
+    }
+
+    button:disabled {
+        opacity: 0.4;
+        pointer-events: none;
+        cursor: no-drop;
+    }
+
+    .check {
+        background-color: rgb(247, 5, 5);
+        flex: 1;
+    }
+
+    .hint {
+        background-color: rgb(3, 138, 97);
+        margin-left: 8px;
+    }
 }
-span{
+
+.inputs>div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 10px;
+}
+
+span {
     font-size: 20px;
     font-weight: bold;
     margin-right: 10px;
 }
-.disabled-inputs{
+
+.disabled-inputs {
     opacity: 0.4;
     pointer-events: none;
 }
-input{
+
+input {
     width: 50px;
     height: 50px;
     margin-right: 10px;
+    text-align: center;
     border: none;
     border-bottom: 3px solid #333;
     font-size: 50px;
     background-color: white;
     border: none;
     border-bottom: 3px solid #333;
+    caret-color: red;
+
+    &.in-place {
+        background-color: #f89e13;
+        border: #f89e13;
+        color: white;
+    }
+
+    &.not-in-place {
+        background-color: #18ba89;
+        border: #18ba89;
+        color: white;
+
+    }
+
+    &.no {
+        background-color: #27303f;
+        border: #27303f;
+        color: white;
+    }
 }
 
 
@@ -67,24 +137,25 @@ input{
         font-size: 20px;
         font-weight: bold;
     }
+}
 
-    .key-color {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        margin-right: 5px;
+.key-color {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    margin-right: 5px;
 
-        &.in-place {
-            background-color: orange;
-        }
-
-        &.not-in-place {
-            background-color: green;
-        }
-
-        &.wrong {
-            background-color: black;
-        }
+    &.in-place {
+        background-color: #f89e13;
     }
+
+    &.not-in-place {
+        background-color: #18ba89;
+    }
+
+    &.wrong {
+        background-color: #27303f;
+    }
+
 
 }
