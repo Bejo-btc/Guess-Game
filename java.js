@@ -2,24 +2,30 @@ const gameName = "Guess The Word"
 document.title = gameName;
 document.querySelector("h1").innerHTML = gameName;
 
-
+// =====================Game settings =====================
 let numberOfLetters = 6;
 let numberOfTrys = 6;
 let currentTry = 1;
-numberOfHint = 2;
+let numberOfHints = 2;
 
-// Create random words 
+// =====================Create random words===================== 
 let wordtoGuess = ""
 const words = ["banana", "orange", "rabbit", "pencil", "school", "winter", "turtle"];
 wordtoGuess = words[Math.floor(Math.random() * words.length)]
+// ==============================================================
+
 
 let massegeArea = document.querySelector(".massege")
 
-let hint = document.querySelector(".hint")
-hint.innerHTML = `${numberOfHint} Hints`
+let hint = document.querySelector(".hint span")
+let getHintButton = document.querySelector(".hint")
+
+getHintButton.addEventListener("click", getHints)
+hint.innerHTML = `${numberOfHints}`
 
 
 
+// =====================getinputs=====================
 function getInputs() {
    let inputsContiner = document.querySelector(".inputs");
    for (let i = 1; i <= numberOfTrys; i++) {
@@ -73,12 +79,13 @@ function getInputs() {
    });
 
 }
-
+// ==========================================
 const guessButton = document.querySelector(".check")
 guessButton.addEventListener("click", handelguess)
 
 
 console.log(wordtoGuess);
+
 function handelguess() {
    let successGuess = true;
 
@@ -132,15 +139,50 @@ function handelguess() {
    }
 
 }
+// =====================handleHints=====================
+function getHints() {
+   if (numberOfHints > 0) {
+      numberOfHints--;
+      hint.innerHTML = `${numberOfHints}`
+   }
+   if (numberOfHints === 0) {
+      getHintButton.disabled = true;
+   }
+   // inputs that does not have disabled class
+   const emptyEnabled = document.querySelectorAll("input:not([disabled])")
+   // the empty inputs in the current try
+   let emptyEnabledInputs = Array.from(emptyEnabled).filter((input) => input.value == "")
 
-hint.addEventListener("click", function () {
-    let currentInputHint = document.querySelectorAll(`.Try${currentTry} input`)
-   currentInputHint.forEach((input) => (console.log(input)));
+   if (emptyEnabledInputs.length > 0) {
+      // random index => number 
+      const randomIndex = Math.floor(Math.random() * emptyEnabledInputs.length)
+      // random input => = input field 
+      const randomInput = emptyEnabledInputs[randomIndex]
+      const inputToFill = Array.from(emptyEnabled).indexOf(randomInput)
+      if (inputToFill !== -1) {
+         randomInput.value = wordtoGuess[inputToFill].toUpperCase();
+      }
+   }
+}
+// ==========================================
 
 
-   });
+// ===========handle backspace=====================
+function handelBackspace(event) {
+   if (event.key === "Backspace") {
+      let inputs = document.querySelectorAll("input:not([disabled])")
+      let currentIndex = Array.from(inputs).indexOf(document.activeElement)
+      let currentInput = inputs[currentIndex]
+      let prevInput = inputs[currentIndex - 1]
+      currentInput.value = "";
+      prevInput.value = ""
+      prevInput.focus()
 
 
+   }
+}
+document.addEventListener("keydown", handelBackspace)
+// ==========================================
 
 window.onload = function () {
    getInputs()
